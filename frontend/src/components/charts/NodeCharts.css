@@ -1,0 +1,205 @@
+/* ---------- Taste graph ---------- */
+
+.graph {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    background:
+        radial-gradient(ellipse 55% 60% at 50% 50%, rgba(51, 140, 237, 0.1), rgba(0, 0, 0, 0) 70%),
+        radial-gradient(ellipse 90% 90% at 50% 50%, rgba(226, 32, 58, 0.06), rgba(0, 0, 0, 0) 75%),
+        #0a0a0a;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.graph-links {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.graph-link {
+    transition: opacity 0.2s ease;
+}
+
+/* Every node is a circular poster with a colored ring: blue for your titles, red for picks. */
+.gnode {
+    position: absolute;
+    z-index: 1;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 50%;
+    background: var(--surface-3);
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+}
+
+.gnode-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+}
+
+.gnode-source {
+    z-index: 2;
+    box-shadow: 0 0 0 3px var(--series-list), 0 0 26px rgba(51, 140, 237, 0.45);
+}
+
+.gnode-pick {
+    box-shadow: 0 0 0 2px var(--series-picks), 0 0 14px rgba(226, 32, 58, 0.3);
+}
+
+.gnode-dim {
+    opacity: 0.18;
+}
+
+.gnode-active,
+.gnode:focus-visible {
+    z-index: 3;
+    outline: none;
+    transform: scale(1.18);
+}
+
+.gnode-source.gnode-active,
+.gnode-source[aria-pressed='true'] {
+    box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--series-list), 0 0 34px rgba(51, 140, 237, 0.7);
+}
+
+.gnode-pick.gnode-active {
+    box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--series-picks), 0 0 24px rgba(226, 32, 58, 0.6);
+}
+
+.glabel {
+    position: absolute;
+    z-index: 2;
+    max-width: 160px;
+    padding: 2px 7px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.72);
+    color: var(--ink);
+    font-size: 0.74rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity 0.2s ease;
+}
+
+.glabel-dim {
+    opacity: 0.2;
+}
+
+/* Tooltip shared by the graph and the timeline */
+.node-tip {
+    position: absolute;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: max-content;
+    max-width: 260px;
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: rgba(28, 28, 28, 0.96);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    font-size: 0.82rem;
+    color: var(--ink-2);
+    pointer-events: none;
+}
+
+.node-tip-title {
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+}
+
+.node-tip strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* ---------- Timeline swarm ---------- */
+
+.swarm {
+    position: relative;
+}
+
+.swarm-axis {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.swarm-node {
+    position: absolute;
+    z-index: 1;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 50%;
+    background: var(--surface-3);
+    transition: opacity 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.swarm-node-list {
+    box-shadow: 0 0 0 2px var(--series-list);
+    cursor: default;
+}
+
+.swarm-node-picks {
+    box-shadow: 0 0 0 2px var(--series-picks);
+    cursor: pointer;
+}
+
+.swarm-node:hover,
+.swarm-node:focus-visible {
+    z-index: 3;
+    outline: none;
+    transform: scale(1.35);
+}
+
+.swarm-dim .swarm-node:not(:hover):not(:focus-visible) {
+    opacity: 0.45;
+}
+
+.swarm-side {
+    position: absolute;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    pointer-events: none;
+}
+
+.swarm-side::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.swarm-side-list::before {
+    background: var(--series-list);
+}
+
+.swarm-side-picks::before {
+    background: var(--series-picks);
+}
+
+.swarm-year {
+    fill: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+}

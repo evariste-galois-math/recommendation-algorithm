@@ -1,0 +1,214 @@
+.nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 44px);
+    height: var(--nav-height);
+    padding: 0 var(--gutter);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.78) 10%, rgba(0, 0, 0, 0));
+    transition: background-color 0.4s ease;
+}
+
+.nav-solid {
+    background-color: var(--bg);
+}
+
+.wordmark {
+    flex: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 900;
+    font-stretch: var(--stretch-wordmark);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1.6vw, 22px);
+}
+
+.nav-link {
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: #e5e5e5;
+    font-size: 0.92rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--ink-2);
+}
+
+.nav-link-active {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.nav-end {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: auto;
+}
+
+/* Search: an icon that opens into a field, like a streaming app */
+.nav-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid transparent;
+    transition: width 0.3s var(--ease-out), background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-search-open {
+    width: min(270px, 52vw);
+    border-color: rgba(255, 255, 255, 0.85);
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.nav-search-toggle {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.nav-search-toggle svg {
+    width: 22px;
+    height: 22px;
+}
+
+.nav-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 32px 0 2px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.92rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.nav-search-open input {
+    opacity: 1;
+}
+
+.nav-search input::placeholder {
+    color: var(--ink-3);
+}
+
+.nav-search input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.nav-search:not(.nav-search-open) input {
+    pointer-events: none;
+}
+
+.spinner {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+    border: 2px solid var(--ink-2);
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* A square profile tile with the username's first letter */
+.avatar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--series-list);
+    color: var(--ink);
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+@media (max-width: 720px) {
+    .nav {
+        gap: 14px;
+    }
+
+    .wordmark {
+        font-size: 1.35rem;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-link {
+        font-size: 0.82rem;
+    }
+
+    .nav-search-open {
+        position: absolute;
+        right: var(--gutter);
+        left: var(--gutter);
+        width: auto;
+    }
+}
+
+/* On phones the wordmark goes home and the avatar opens your picks. */
+@media (max-width: 560px) {
+    .nav-links {
+        display: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .wordmark {
+        max-width: 5.6em;
+        font-size: 1.15rem;
+        line-height: 0.92;
+        text-align: left;
+    }
+}

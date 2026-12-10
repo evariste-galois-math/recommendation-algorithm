@@ -163,6 +163,7 @@ int main() {
         item["type"] = anime->type;
         item["year"] = anime->year;
         item["genres"] = anime->genres;
+        item["score"] = anime->score;
         popular.push_back(item);
     }
 
@@ -264,10 +265,53 @@ int main() {
             topScore = recommendations.front().score;
         }
 
+        // The user's own ratings, for the "your taste" charts on the frontend.
+        // userMean is the same mean the engine subtracts before scoring.
+        double ratingSum = 0.0;
+        int ratedCount = 0;
+        json profile = json::array();
+
+        for (size_t i = 0; i < watchedList.size(); i++) {
+            const ListEntry& entry = watchedList[i];
+            if (entry.score <= 0) {
+                continue;
+            }
+
+            ratingSum += entry.score;
+            ratedCount++;
+
+            json rated;
+            rated["id"] = entry.id;
+            rated["title"] = entry.title;
+            rated["score"] = entry.score;
+            rated["type"] = "";
+            rated["year"] = 0;
+            rated["genres"] = json::array();
+            rated["image"] = "";
+            rated["malScore"] = 0.0;
+
+            auto animeIt = animeByMalId.find(entry.id);
+            if (animeIt != animeByMalId.end()) {
+                rated["type"] = animeIt->second.type;
+                rated["year"] = animeIt->second.year;
+                rated["genres"] = animeIt->second.genres;
+                rated["image"] = animeIt->second.imageUrl;
+                rated["malScore"] = animeIt->second.score;
+            }
+
+            profile.push_back(rated);
+        }
+
+        double userMean = 0.0;
+        if (ratedCount > 0) {
+            userMean = ratingSum / ratedCount;
+        }
+
         json body;
         body["username"] = username;
         body["watched"] = watchedList.size();
         body["covered"] = covered;
+        body["profile"] = profile;
         body["recommendations"] = json::array();
 
         for (const auto& rec : recommendations) {
@@ -294,7 +338,46 @@ int main() {
                 item["type"] = anime.type;
                 item["year"] = anime.year;
                 item["genres"] = anime.genres;
+                item["score"] = anime.score;
             }
+
+            // "Because you rated ...": the rated titles that pushed this pick up the most.
+            // Each one adds similarity(w, c) * (rating(w) - userMean), the same term the engine sums.
+            std::vector<std::pair<double, size_t>> reasons;
+            for (size_t i = 0; i < watchedList.size(); i++) {
+                const ListEntry& entry = watchedList[i];
+                if (entry.score <= 0) {
+                    continue;
+                }
+
+                const auto& neighbors = matrix.getNeighbors(entry.id);
+                auto neighborIt = neighbors.find(rec.animeId);
+                if (neighborIt == neighbors.end()) {
+                    continue;
+                }
+
+                double contribution = neighborIt->second * (entry.score - userMean);
+                if (contribution > 0.0) {
+                    reasons.push_back({contribution, i});
+                }
+            }
+
+            std::sort(reasons.begin(), reasons.end(),
+                [](const std::pair<double, size_t>& a, const std::pair<double, size_t>& b) {
+                    return a.first > b.first;
+                });
+
+            json because = json::array();
+            for (size_t r = 0; r < reasons.size() && r < 5; r++) {
+                const ListEntry& entry = watchedList[reasons[r].second];
+                json reason;
+                reason["id"] = entry.id;
+                reason["title"] = entry.title;
+                reason["score"] = entry.score;
+                reason["weight"] = reasons[r].first;
+                because.push_back(reason);
+            }
+            item["because"] = because;
 
             body["recommendations"].push_back(item);
         }

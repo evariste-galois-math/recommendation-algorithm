@@ -1,0 +1,185 @@
+.landing-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: clamp(560px, 92vh, 900px);
+    padding: calc(var(--nav-height) + 40px) var(--gutter) 96px;
+    overflow: hidden;
+    border-bottom: 6px solid var(--surface-2);
+}
+
+/* The poster wall: a big grid, tilted and pushed back so it reads as texture. */
+.wall {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.wall-grid {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    grid-template-columns: repeat(12, 150px);
+    gap: 12px;
+    width: max-content;
+    transform: translate(-50%, -50%) rotate(-12deg) scale(1.15);
+}
+
+.wall-tile {
+    display: block;
+    width: 150px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+}
+
+.landing-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.82)),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0.9) 100%);
+}
+
+.landing-content {
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+}
+
+.landing-title {
+    margin: 0 auto;
+    max-width: 12em;
+    font-size: clamp(2.7rem, 6.4vw, 5.2rem);
+    font-weight: 900;
+    font-stretch: var(--stretch-display);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.landing-lede {
+    max-width: 34em;
+    margin: 22px auto 0;
+    font-size: clamp(1.02rem, 1.5vw, 1.25rem);
+    line-height: 1.5;
+    color: #e5e5e5;
+    text-wrap: pretty;
+}
+
+.landing-form {
+    display: flex;
+    gap: 8px;
+    max-width: 600px;
+    margin: 34px auto 0;
+}
+
+/* Text field with a label that slides up once you type */
+.field {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.field input {
+    width: 100%;
+    height: 58px;
+    padding: 22px 16px 6px;
+    border: 1px solid rgba(128, 128, 128, 0.75);
+    border-radius: var(--radius-sm);
+    outline: none;
+    background: rgba(22, 22, 22, 0.7);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.05rem;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input:focus {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 1px var(--ink);
+}
+
+.field input[aria-invalid='true'] {
+    border-color: var(--danger);
+}
+
+.field-label {
+    position: absolute;
+    top: 50%;
+    left: 17px;
+    color: var(--ink-2);
+    font-size: 1.02rem;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transform-origin: left center;
+    transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.field input:focus + .field-label,
+.field input:not(:placeholder-shown) + .field-label {
+    transform: translateY(-112%) scale(0.74);
+}
+
+.landing-submit {
+    height: 58px;
+    padding: 0 18px 0 26px;
+    font-size: 1.25rem;
+}
+
+.btn-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+.landing-error {
+    max-width: 600px;
+    margin: 14px auto 0;
+    padding: 10px 14px;
+    border-left: 3px solid var(--danger);
+    background: rgba(255, 107, 107, 0.12);
+    color: #ffd1d1;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.landing-note {
+    margin: 14px 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-2);
+}
+
+.landing-shelves {
+    padding: 8px 0 24px;
+}
+
+@media (max-width: 640px) {
+    .landing-form {
+        flex-direction: column;
+    }
+
+    .landing-submit {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .wall-grid {
+        grid-template-columns: repeat(12, 96px);
+        gap: 8px;
+    }
+
+    .wall-tile {
+        width: 96px;
+    }
+}

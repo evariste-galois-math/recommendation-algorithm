@@ -2,9 +2,11 @@ import type { PopularAnime, PopularResponse, RecommendationResponse } from './ty
 
 const API_BASE: string = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
 
+// 40 gives enough titles to fill a top 10 plus a few themed rows.
+// The server caps this at 50.
 export async function fetchRecommendations(
     username: string,
-    limit = 13,
+    limit = 40,
 ): Promise<RecommendationResponse> {
     const url = `${API_BASE}/recommendations?username=${encodeURIComponent(username)}&limit=${limit}`
 
@@ -12,18 +14,18 @@ export async function fetchRecommendations(
     try {
         response = await fetch(url)
     } catch {
-        throw new Error('Could not reach the server. Is it running?')
+        throw new Error("Couldn't reach the server. Check your connection and try again.")
     }
 
     if (!response.ok) {
-        let message = 'Something went wrong. Please try again.'
+        let message = 'Something went wrong on the server. Try again in a moment.'
         try {
             const body = await response.json()
             if (typeof body.error === 'string') {
                 message = body.error
             }
         } catch {
-            message = 'Something went wrong. Please try again.'
+            message = 'Something went wrong on the server. Try again in a moment.'
         }
         throw new Error(message)
     }

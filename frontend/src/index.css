@@ -1,39 +1,48 @@
+/*
+  Design tokens. Everything else reads from these, so changing a color or the
+  type scale happens here and nowhere else.
+*/
 :root {
-    color-scheme: light dark;
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
-    'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color-scheme: dark;
 
-    --bg: #ffffff;
-    --surface: #f5f5f7;
-    --surface-strong: #e8e8ed;
-    --text: #1d1d1f;
-    --text-secondary: #6e6e73;
-    --text-tertiary: #86868b;
-    --hairline: rgba(0, 0, 0, 0.1);
-    --nav-bg: rgba(255, 255, 255, 0.8);
-    --danger: #d70015;
-    --button-bg: #1d1d1f;
-    --button-fg: #ffffff;
-    --shadow: 0 2px 4px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.12);
-    --shadow-lifted: 0 4px 8px rgba(0, 0, 0, 0.08), 0 28px 60px rgba(0, 0, 0, 0.22);
-}
+    /* Surfaces, darkest to lightest */
+    --bg: #000000;
+    --surface: #141414;
+    --surface-2: #1f1f1f;
+    --surface-3: #2b2b2b;
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg: #000000;
-        --surface: #1c1c1e;
-        --surface-strong: #2c2c2e;
-        --text: #f5f5f7;
-        --text-secondary: #a1a1a6;
-        --text-tertiary: #86868b;
-        --hairline: rgba(255, 255, 255, 0.14);
-        --nav-bg: rgba(0, 0, 0, 0.72);
-        --danger: #ff453a;
-        --button-bg: #f5f5f7;
-        --button-fg: #1d1d1f;
-        --shadow: 0 2px 4px rgba(0, 0, 0, 0.5), 0 12px 32px rgba(0, 0, 0, 0.55);
-        --shadow-lifted: 0 4px 8px rgba(0, 0, 0, 0.5), 0 28px 60px rgba(0, 0, 0, 0.7);
-    }
+    /* Text */
+    --ink: #ffffff;
+    --ink-2: #b3b3b3;
+    --ink-3: #808080;
+    --hairline: rgba(255, 255, 255, 0.12);
+
+    /* Brand accent (buttons, wordmark, "your picks" in charts) */
+    --accent: #e2203a;
+    --accent-hover: #f23a52;
+
+    /* "98% match" text, the way streaming apps show it */
+    --match: #46d369;
+
+    /* Chart series: your list = blue, your picks = accent red (validated pair) */
+    --series-list: #338ced;
+    --series-picks: #e2203a;
+    --grid: #303030;
+    --axis: #474747;
+
+    --danger: #ff6b6b;
+
+    /* Type */
+    --font: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --stretch-display: 68%;
+    --stretch-wordmark: 62%;
+
+    /* Layout */
+    --gutter: clamp(16px, 4vw, 60px);
+    --nav-height: 68px;
+    --radius-sm: 4px;
+    --radius: 6px;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 * {
@@ -41,21 +50,17 @@
 }
 
 html {
-    font-size: 112.5%;
+    font-size: 100%;
     -webkit-text-size-adjust: 100%;
-}
-
-@media (max-width: 560px) {
-    html {
-        font-size: 100%;
-    }
 }
 
 body {
     margin: 0;
     min-height: 100vh;
     background: var(--bg);
-    color: var(--text);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1rem;
     line-height: 1.45;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -65,4 +70,132 @@ body {
 a {
     color: inherit;
     text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+img {
+    display: block;
+}
+
+:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Buttons shared by the hero, landing page and detail modal */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 22px 0 18px;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+}
+
+.btn-light {
+    background: var(--ink);
+    color: #000000;
+}
+
+.btn-light:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.btn-muted {
+    background: rgba(109, 109, 110, 0.7);
+    color: var(--ink);
+}
+
+.btn-muted:hover {
+    background: rgba(109, 109, 110, 0.45);
+}
+
+.btn-accent {
+    background: var(--accent);
+    color: var(--ink);
+}
+
+.btn-accent:hover {
+    background: var(--accent-hover);
+}
+
+.btn:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+
+/* Small reusable bits */
+.match {
+    color: var(--match);
+    font-weight: 700;
+}
+
+.type-badge {
+    display: inline-block;
+    padding: 0 6px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 3px;
+    font-size: 0.78em;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+}
+
+.skeleton {
+    background: var(--surface-2);
+    animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

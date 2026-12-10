@@ -1,0 +1,64 @@
+.results {
+    position: relative;
+}
+
+.results-rows {
+    position: relative;
+    z-index: 2;
+}
+
+/* The first rows slide up over the bottom of the hero. */
+.results-rows-lead {
+    margin-top: clamp(-150px, -11vh, -64px);
+}
+
+.results-empty {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: calc(var(--nav-height) + 18vh) var(--gutter) 120px;
+}
+
+.results-empty h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 900;
+    font-stretch: var(--stretch-display);
+    line-height: 0.95;
+}
+
+.results-empty p {
+    margin: 18px 0 28px;
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+}
+
+.loading-status {
+    position: absolute;
+    top: calc(var(--nav-height) + 18px);
+    right: var(--gutter);
+    left: var(--gutter);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 44em;
+    margin: 0;
+    font-size: 0.98rem;
+    color: var(--ink-2);
+}
+
+.loading-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+@media (max-width: 760px) {
+    .results-rows-lead {
+        margin-top: -28px;
+    }
+}

@@ -1,0 +1,297 @@
+/*
+  Card size: --per-row cards fit across the screen, and the .6 leaves part of the
+  next poster peeking in from the right so it is obvious the row scrolls.
+*/
+.shelf {
+    --per-row: 2.6;
+    --card-gap: 8px;
+    --card-w: calc((100vw - var(--gutter) - var(--per-row) * var(--card-gap)) / var(--per-row));
+    position: relative;
+    margin-top: clamp(18px, 2.4vw, 34px);
+}
+
+@media (min-width: 500px) {
+    .shelf {
+        --per-row: 3.6;
+    }
+}
+
+@media (min-width: 800px) {
+    .shelf {
+        --per-row: 4.6;
+    }
+}
+
+@media (min-width: 1100px) {
+    .shelf {
+        --per-row: 5.6;
+        --card-gap: 10px;
+    }
+}
+
+@media (min-width: 1400px) {
+    .shelf {
+        --per-row: 6.6;
+    }
+}
+
+@media (min-width: 1800px) {
+    .shelf {
+        --per-row: 7.6;
+    }
+}
+
+.shelf-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 var(--gutter);
+}
+
+/* Page dashes, shown while the pointer is over the row */
+.shelf-pages {
+    display: flex;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.shelf-page {
+    width: 12px;
+    height: 2px;
+    background: #4d4d4d;
+}
+
+.shelf-page-current {
+    background: #aaaaaa;
+}
+
+.shelf:hover .shelf-pages {
+    opacity: 1;
+}
+
+.shelf-title {
+    margin: 0;
+    font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.shelf-title-skeleton {
+    display: block;
+    width: 200px;
+    height: 22px;
+    margin-left: var(--gutter);
+    border-radius: var(--radius-sm);
+}
+
+.shelf-viewport {
+    position: relative;
+}
+
+/* The extra vertical padding gives a hovered card room to grow without being clipped. */
+.shelf-track {
+    display: flex;
+    gap: var(--card-gap);
+    margin: -6px 0 -14px;
+    padding: 18px var(--gutter) 26px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-padding: 0 var(--gutter);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+}
+
+.shelf-track::-webkit-scrollbar {
+    display: none;
+}
+
+.card {
+    position: relative;
+    flex: none;
+    width: var(--card-w);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    scroll-snap-align: start;
+}
+
+.card:focus-visible {
+    outline: none;
+}
+
+.card-frame {
+    position: relative;
+    display: block;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-img.poster-empty,
+.poster-broken {
+    display: block;
+    background: var(--surface-3);
+}
+
+.card-info {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 48px 10px 10px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 10%, rgba(0, 0, 0, 0));
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.3s var(--ease-out);
+}
+
+.card-title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.2;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    font-size: 0.78rem;
+    color: var(--ink-2);
+}
+
+@media (hover: hover) {
+    .card:hover .card-frame {
+        z-index: 2;
+        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.75);
+        transform: scale(1.07);
+    }
+
+    .card:hover .card-info {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.card:focus-visible .card-frame {
+    z-index: 2;
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    transform: scale(1.07);
+}
+
+.card:focus-visible .card-info {
+    opacity: 1;
+    transform: none;
+}
+
+/* Ranked rows: a tall outlined numeral tucked behind each poster. */
+.card-ranked {
+    display: flex;
+    align-items: flex-end;
+    width: auto;
+}
+
+.card-ranked .card-frame {
+    flex: none;
+    width: var(--card-w);
+}
+
+.card-rank {
+    position: relative;
+    z-index: 0;
+    flex: none;
+    margin-right: calc(var(--card-w) * -0.1);
+    font-size: calc(var(--card-w) * 1.22);
+    font-weight: 900;
+    font-stretch: 62%;
+    line-height: 0.74;
+    letter-spacing: -0.07em;
+    color: var(--bg);
+    -webkit-text-stroke: max(2px, 0.018em) #616161;
+    paint-order: stroke fill;
+    user-select: none;
+}
+
+.card-ranked .card-frame {
+    z-index: 1;
+}
+
+/* Edge arrows, shown when the pointer is over the row */
+.shelf-arrow {
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max(40px, calc(var(--gutter) - 6px));
+    padding: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.55);
+    color: var(--ink);
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.shelf-arrow[hidden] {
+    display: none;
+}
+
+.shelf-arrow-prev {
+    left: 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.shelf-arrow-next {
+    right: 0;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.shelf-arrow svg {
+    width: 30px;
+    height: 30px;
+    transition: transform 0.2s ease;
+}
+
+.shelf:hover .shelf-arrow {
+    opacity: 1;
+}
+
+.shelf-arrow:hover {
+    background: rgba(0, 0, 0, 0.78);
+}
+
+.shelf-arrow:hover svg {
+    transform: scale(1.2);
+}
+
+@media (hover: none) {
+    .shelf-arrow {
+        display: none;
+    }
+}
